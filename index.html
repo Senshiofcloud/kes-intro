@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KES: Kitchen Estimating System</title>
+<meta name="description" content="An in-house web tool for a custom kitchen furniture company. Cabinet list in, parts list, cutting order and order sheets out.">
+<style>
+  :root { --ink:#1a1a1a; --sub:#5c5a55; --line:#d9d6cf; --bg:#f4f3ef; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif; color:var(--ink); background:#fff; line-height:1.6; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 24px; }
+  header { border-bottom:2px solid var(--ink); padding:56px 0 40px; }
+  .tag { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--sub); }
+  h1 { font-size:40px; line-height:1.15; margin:10px 0 16px; letter-spacing:-.01em; }
+  .lead { font-size:19px; color:var(--sub); max-width:720px; margin:0; }
+  section { padding:44px 0; border-bottom:1px solid var(--line); }
+  h2 { font-size:22px; margin:0 0 14px; }
+  p { margin:0 0 14px; max-width:720px; }
+  .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:22px; padding:0; list-style:none; }
+  .flow li { background:var(--bg); border:1px solid var(--line); padding:14px 16px; font-size:15px; }
+  .flow b { display:block; font-size:13px; color:var(--sub); font-weight:600; margin-bottom:4px; }
+  figure { margin:26px 0 0; }
+  figure img { width:100%; display:block; border:1px solid var(--line); }
+  figcaption { font-size:14px; color:var(--sub); margin-top:8px; }
+  ul.plain { margin:0; padding-left:20px; max-width:720px; }
+  ul.plain li { margin-bottom:6px; }
+  footer { padding:32px 0 56px; font-size:14px; color:var(--sub); }
+  a { color:inherit; }
+  @media (max-width:720px){ h1{font-size:30px;} .flow{grid-template-columns:1fr 1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="tag">In-house web tool &middot; custom kitchen furniture</div>
+    <h1>KES: Kitchen Estimating System</h1>
+    <p class="lead">A web program I built for a custom kitchen furniture company. You enter the cabinets once, and it produces everything the workshop needs after that: the parts list, the panel cutting order, and the order sheet.</p>
+  </header>
+
+  <section>
+    <h2>Who made it</h2>
+    <p>I'm Donggyu Oh. My background is architecture, kitchens, furniture and interiors. I am not a developer. I built KES with AI coding tools, working from how estimating and ordering are actually done on the shop floor.</p>
+    <p>The live program is behind a company login because it holds customer and pricing data, so this page shows it with the built-in sample cabinets instead. No real prices or customer details appear here.</p>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <p>One cabinet list drives every later document, so nothing has to be typed twice.</p>
+    <ol class="flow">
+      <li><b>1</b>Cabinet list</li>
+      <li><b>2</b>Parts list</li>
+      <li><b>3</b>Cutting order</li>
+      <li><b>4</b>Order sheet and quote</li>
+    </ol>
+
+    <figure>
+      <img src="cabinets.jpg" alt="Cabinet list screen with four sample cabinets" loading="lazy">
+      <figcaption>Cabinet list. Each row is one cabinet: type, width, depth, height, quantity, material and options such as drawers, shelves or a corner unit.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="parts.jpg" alt="Parts list grouped by board material" loading="lazy">
+      <figcaption>Parts list. Every side panel, top, bottom, shelf and back panel is worked out from the cabinet sizes and grouped by board material and thickness. Values can be overridden by hand and reset.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="cutting.jpg" alt="Cutting order with a layout diagram for each board" loading="lazy">
+      <figcaption>Cutting order. Parts are packed onto 1220 x 2440 boards with the saw kerf included. Each board gets step-by-step cut instructions, a layout diagram, and a note on which offcuts are reused.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="order.jpg" alt="Cabinet order sheet ready to print" loading="lazy">
+      <figcaption>Order sheet. A print-ready sheet for the workshop, filled in from the same cabinet list, with room for photos and notes.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Also in the program</h2>
+    <ul class="plain">
+      <li>A first-meeting estimate flow with a room and kitchen layout editor</li>
+      <li>Final quote documents (cover sheet, summary and itemized breakdown) built from the cabinet list</li>
+      <li>Cost view per cabinet: material, edge banding and labor</li>
+      <li>A self-check that recalculates reference cabinets and compares them with known answers</li>
+    </ul>
+    <p style="margin-top:14px">These parts need the company login, so they are not shown here.</p>
+  </section>
+
+  <section>
+    <h2>How it is built</h2>
+    <p>A single-page web app running on Cloudflare Workers with a D1 database. Calculations run in the browser, and saved projects and price tables sit behind the login.</p>
+  </section>
+
+  <footer>
+    Donggyu Oh &middot; <a href="https://github.com/Senshiofcloud">github.com/Senshiofcloud</a>
+  </footer>
+</div>
+</body>
+</html>
